@@ -1,0 +1,98 @@
+
+======================================================================
+           RELATÓRIO DE EXPERIMENTO DE MODELO
+======================================================================
+
+----------------------------------------------------------------------
+                   INFORMAÇÕES DO MODELO
+----------------------------------------------------------------------
+MODEL_TYPE                  : bert
+MODEL_VARIATION             : base
+MODEL_NAME                  : neuralmind/bert-base-portuguese-cased
+
+----------------------------------------------------------------------
+               HIPERPARÂMETROS DE TREINAMENTO
+----------------------------------------------------------------------
+TARGET                      : 4
+MANUAL_SEED                 : 42
+NUM_EPOCHS                  : 6
+LEARNING_RATE               : 2e-05
+WEIGHT_DECAY                : 0.01
+TRAIN_BATCH_SIZE            : 8
+EVAL_BATCH_SIZE             : 8
+GRADIANT_ACCUMULATION_STEPS : 1
+EVAL_DURING_TRAIN_STEPS     : 30
+EARLY_STOP_MET              : eval_loss
+EARLY_STOP_PAT              : 2
+REGRESSION                  : True
+NO_CACHE                    : False
+LOGGING_STEPS               : 20
+
+----------------------------------------------------------------------
+                      HISTÓRICO DE LOSS
+----------------------------------------------------------------------
+
+Training Loss History:
+    step  running_loss
+0     30      3.628446
+1     60      1.036646
+2     90      1.286372
+3     95      0.762045
+4    120      0.823926
+5    150      1.312496
+6    180      0.389833
+7    190      0.457412
+8    210      0.273736
+9    240      1.557843
+10   270      0.634424
+
+Evaluation Loss History:
+    step  eval_loss
+0     30   4.024822
+1     60   1.025120
+2     90   0.976938
+3    120   0.878531
+4    150   0.862966
+5    180   0.831101
+6    210   0.801029
+7    240   0.819205
+8    270   0.901087
+9    300   0.920510
+10   330   0.894080
+
+
+----------------------------------------------------------------------
+             MÉTRICAS DE AVALIAÇÃO (CONJUNTO DE TESTE)
+----------------------------------------------------------------------
+
+Quadratic Weighted Kappa: 0.3349
+ENEM Accuracy: 0.9330
+Root Mean Squared Error: 45.2915
+
+Classification Report:
+              precision    recall  f1-score   support
+
+      Nota 0       0.00      0.00      0.00        17
+     Nota 40       0.00      0.00      0.00         4
+     Nota 80       0.33      0.14      0.20        28
+    Nota 120       0.56      0.68      0.61        96
+    Nota 160       0.48      0.70      0.57        56
+    Nota 200       0.00      0.00      0.00         8
+
+    accuracy                           0.52       209
+   macro avg       0.23      0.25      0.23       209
+weighted avg       0.43      0.52      0.46       209
+
+
+Confusion Matrix:
+(Linhas = Real, Colunas = Previsto)
+[[ 0  0  3 14  0  0]
+ [ 0  0  1  3  0  0]
+ [ 0  0  4 16  8  0]
+ [ 0  0  4 65 27  0]
+ [ 0  0  0 17 39  0]
+ [ 0  0  0  1  7  0]]
+
+======================================================================
+                       FIM DO RELATÓRIO
+======================================================================
